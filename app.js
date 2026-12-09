@@ -18,7 +18,7 @@
       contactTitle: 'צור קשר', contactText: 'מוקד המידע הממשלתי זמין לכל שאלה לגבי שירותי המדינה. ניתן לפנות גם באמצעות האתר של המשרד הרלוונטי.',
       accessTitle: 'נגישות', accessText: 'אנו פועלים להנגיש את האתר לכלל הציבור, בהתאם לתקן הישראלי 5568 ולהנחיות WCAG 2.1 ברמה AA.',
       accessLink: 'להצהרת הנגישות', fPrivacy: 'מדיניות פרטיות', fTerms: 'תנאי שימוש', fAccess: 'הצהרת נגישות',
-      rights: 'מדינת ישראל. כל הזכויות שמורות.', more: 'לשירות', read: 'קראו עוד', switchTo: 'English',
+      rights: 'עסקי עוגן חראם', more: 'לשירות', read: 'קראו עוד', switchTo: 'English',
     },
     en: {
       title: 'National Services Portal | State of Israel',
@@ -38,7 +38,7 @@
       contactTitle: 'Contact us', contactText: 'The government information centre can help with any question about state services. You can also contact the relevant ministry directly.',
       accessTitle: 'Accessibility', accessText: 'We work to make this site accessible to everyone, in line with Israeli Standard 5568 and WCAG 2.1 level AA.',
       accessLink: 'Accessibility statement', fPrivacy: 'Privacy policy', fTerms: 'Terms of use', fAccess: 'Accessibility statement',
-      rights: 'State of Israel. All rights reserved.', more: 'Go to service', read: 'Read more', switchTo: 'עברית',
+      rights: 'Anchor Haram Business', more: 'Go to service', read: 'Read more', switchTo: 'עברית',
     },
   };
 
