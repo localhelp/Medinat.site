@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome</title>
+<style>
+  :root {
+    --face: #c0c0c0;
+    --white: #ffffff;
+    --light: #dfdfdf;
+    --shadow: #808080;
+    --dark: #000000;
+    --title-a: #000080;
+    --title-b: #1084d0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: #000;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Geneva, Arial, sans-serif;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .window {
+    width: 100%;
+    max-width: 380px;
+    background: var(--face);
+    padding: 3px;
+    border: 1px solid;
+    border-color: var(--light) var(--dark) var(--dark) var(--light);
+    box-shadow:
+      inset 1px 1px 0 var(--white),
+      inset -1px -1px 0 var(--shadow);
+  }
+
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 3px 3px 6px;
+    background: linear-gradient(90deg, var(--title-a), var(--title-b));
+    color: #fff;
+    font-weight: bold;
+    user-select: none;
+  }
+
+  .titlebar .close {
+    width: 18px;
+    height: 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--face);
+    color: #000;
+    font: bold 12px/1 Arial, sans-serif;
+    border: 1px solid;
+    border-color: var(--white) var(--dark) var(--dark) var(--white);
+    box-shadow: inset -1px -1px 0 var(--shadow);
+    cursor: default;
+  }
+
+  .body {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 18px 8px;
+  }
+
+  .icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+  }
+
+  .message p { margin: 0 0 10px; line-height: 1.35; }
+  .message p:last-child { margin-bottom: 0; }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 18px 16px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    height: 26px;
+    padding: 0 14px;
+    background: var(--face);
+    color: #000;
+    font: inherit;
+    text-decoration: none;
+    border: 1px solid;
+    border-color: var(--white) var(--dark) var(--dark) var(--white);
+    box-shadow: inset -1px -1px 0 var(--shadow), inset 1px 1px 0 var(--light);
+    cursor: default;
+  }
+
+  .btn.default {
+    outline: 1px solid #000;
+    outline-offset: -4px;
+    border-color: #000;
+    box-shadow:
+      inset 1px 1px 0 var(--white),
+      inset -1px -1px 0 var(--shadow),
+      inset 2px 2px 0 var(--light);
+  }
+
+  .btn:active {
+    border-color: var(--dark) var(--white) var(--white) var(--dark);
+    box-shadow: inset 1px 1px 0 var(--shadow);
+    padding: 2px 13px 0 15px;
+  }
+
+  .btn:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -5px;
+  }
+</style>
+</head>
+<body>
+  <main class="window" role="dialog" aria-labelledby="title" aria-describedby="msg">
+    <div class="titlebar">
+      <span id="title">Welcome</span>
+      <span class="close" aria-hidden="true">&times;</span>
+    </div>
+
+    <div class="body">
+      <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="2" y="2" width="28" height="28" fill="#0000ff"/>
+        <rect x="2" y="2" width="28" height="28" fill="none" stroke="#000" stroke-width="2"/>
+        <rect x="13" y="7" width="6" height="4" fill="#fff"/>
+        <rect x="13" y="13" width="6" height="12" fill="#fff"/>
+      </svg>
+      <div class="message" id="msg">
+        <p>You are about to enter the website.</p>
+        <p>Do you want to continue?</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn default" id="ok" href="website.html" autofocus>OK</a>
+      <button class="btn" type="button" id="cancel">Cancel</button>
+    </div>
+  </main>
+
+  <script>
+    // Cancel does nothing harmful: it just removes the dialog.
+    document.getElementById('cancel').addEventListener('click', function () {
+      document.querySelector('.window').remove();
+    });
+    // Enter key activates OK, like a real Windows 95 dialog.
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') window.location.href = 'website.html';
+    });
+  </script>
+</body>
+</html>
