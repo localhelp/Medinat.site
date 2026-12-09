@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Recruitment – Mossad &amp; Shabak</title>
+<link rel="stylesheet" href="style.css">
+<!-- HOW TO EDIT: colors are in style.css (THEME block). Text is in each page: look for "EDIT:" comments. -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <nav class="bar" aria-label="Main">
+    <!-- EDIT: emblem is emblem.svg; the name is the text next to it -->
+    <a class="brand" href="index.html"><img src="emblem.svg" alt="Mossad and Shabak emblem">Mossad &amp; Shabak</a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="mossad.html">Mossad</a>
+    <a class="link" href="shabak.html">Shabak</a>
+    <a class="link" href="leadership.html">Leadership</a>
+    <a class="link" href="recruitment.html" aria-current="page">Recruitment</a>
+    <a class="link" href="rules.html">Rules</a>
+  </nav>
+</header>
+<main id="main">
+<div class="pagehead">
+  <p class="eyebrow">Join us</p>
+  <h1 class="pt">Recruitment</h1>
+  <p class="sub">Fill this in, then send the result to a director on our Discord.</p>
+</div>
+  <div class="card" style="max-width:640px">
+    <label for="rn">Roblox username</label><input id="rn" autocomplete="off">
+    <label for="dn">Discord username</label><input id="dn" autocomplete="off">
+    <label for="ag">Agency</label>
+    <select id="ag"><option>Mossad</option><option>Shabak</option><option>Either</option></select>
+    <label for="why">Why do you want to join?</label><textarea id="why" rows="3"></textarea>
+    <p><button class="btn solid" id="go" type="button">Create my application</button></p>
+    <p id="msg" class="sub" role="status" aria-live="polite"></p>
+    <pre id="out" hidden></pre>
+  </div>
+</main>
+<script>
+/* Builds the application text. Nothing is sent anywhere. */
+document.getElementById('go').addEventListener('click',function(){
+  var v=function(i){return document.getElementById(i).value.trim()};
+  var out=document.getElementById('out'),msg=document.getElementById('msg');
+  if(!v('rn')||!v('dn')){msg.textContent='Please enter your Roblox and Discord usernames.';return}
+  var t='Agency application\nRoblox: '+v('rn')+'\nDiscord: '+v('dn')+'\nAgency: '+v('ag')+'\nReason: '+(v('why')||'(none given)');
+  out.textContent=t;out.hidden=false;
+  msg.textContent='Copy this text and send it to a director on Discord.';
+  try{navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied. Now send it to a director on Discord.'},function(){})}catch(e){}
+});
+</script>
+<footer>© Mossad &amp; Shabak · Fictional roleplay agencies of a Roblox community. Not affiliated with any real government, agency or with Roblox.</footer>
+</body>
+</html>
