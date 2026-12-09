@@ -18,7 +18,7 @@
       contactTitle: 'צור קשר', contactText: 'מוקד המידע הממשלתי זמין לכל שאלה לגבי שירותי המדינה. ניתן לפנות גם באמצעות האתר של המשרד הרלוונטי.',
       accessTitle: 'נגישות', accessText: 'אנו פועלים להנגיש את האתר לכלל הציבור, בהתאם לתקן הישראלי 5568 ולהנחיות WCAG 2.1 ברמה AA.',
       accessLink: 'להצהרת הנגישות', fPrivacy: 'מדיניות פרטיות', fTerms: 'תנאי שימוש', fAccess: 'הצהרת נגישות',
-      rights: 'עסקי עוגן חראם', more: 'לשירות', read: 'קראו עוד', switchTo: 'English',
+      rights: 'אנקור חֵרֶם', more: 'לשירות', read: 'קראו עוד', switchTo: 'English',
     },
     en: {
       title: 'National Services Portal | State of Israel',
