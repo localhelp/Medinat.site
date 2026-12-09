@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פורטל השירותים הלאומי | מדינת ישראל</title>
+  <meta name="description" content="National services portal of the State of Israel — services, ministries, updates and emergency information.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230038b8'/%3E%3Cpath d='M50 18 78 66H22zM50 82 22 34h56z' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">דילוג לתוכן הראשי</a>
+
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span data-i18n="official">אתר רשמי של מדינת ישראל</span>
+      <div class="topbar-tools">
+        <button class="tool" id="contrast" type="button" aria-pressed="false" data-i18n="contrast">ניגודיות גבוהה</button>
+        <button class="tool" id="fontsize" type="button" aria-pressed="false" data-i18n="fontsize">הגדלת טקסט</button>
+        <button class="lang" id="lang" type="button" lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="brand" href="/">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 83 69H17zM50 88 17 31h66z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>
+        <span>
+          <strong data-i18n="state">מדינת ישראל</strong>
+          <small data-i18n="portal">פורטל השירותים הלאומי</small>
+        </span>
+      </a>
+      <nav aria-label="Main" data-i18n-aria="navLabel">
+        <ul class="nav">
+          <li><a href="#services" data-i18n="navServices">שירותים</a></li>
+          <li><a href="#ministries" data-i18n="navMinistries">משרדי ממשלה</a></li>
+          <li><a href="#updates" data-i18n="navUpdates">עדכונים</a></li>
+          <li><a href="#emergency" data-i18n="navEmergency">חירום</a></li>
+          <li><a href="#contact" data-i18n="navContact">צור קשר</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="stripe" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-in">
+        <p class="eyebrow" data-i18n="heroEyebrow">ממשלת ישראל · בשירות הציבור</p>
+        <h1 data-i18n="heroTitle">כל שירותי המדינה, במקום אחד.</h1>
+        <p class="lede" data-i18n="heroLede">מידע, טפסים ושירותים מקוונים לכל אזרח ותושב — בשפה ברורה ונגישה.</p>
+        <form class="search" role="search" onsubmit="return false">
+          <label for="q" class="sr" data-i18n="searchLabel">חיפוש שירות</label>
+          <input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="מה תרצו לעשות? לדוגמה: חידוש דרכון">
+          <button type="submit" data-i18n="searchBtn">חיפוש</button>
+        </form>
+        <div class="quick">
+          <span data-i18n="popular">פופולרי:</span>
+          <button type="button" class="chip" data-q="passport" data-i18n="chip1">חידוש דרכון</button>
+          <button type="button" class="chip" data-q="tax" data-i18n="chip2">החזר מס</button>
+          <button type="button" class="chip" data-q="license" data-i18n="chip3">רישיון נהיגה</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="servicesTitle">שירותים לציבור</h2>
+          <p data-i18n="servicesSub">השירותים המבוקשים ביותר, מסודרים לפי נושא.</p>
+        </div>
+        <ul class="services" id="serviceList"></ul>
+        <p class="empty" id="noResults" hidden data-i18n="noResults">לא נמצאו שירותים תואמים. נסו מילה אחרת.</p>
+      </div>
+    </section>
+
+    <section id="ministries" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="ministriesTitle">משרדי ממשלה</h2>
+          <p data-i18n="ministriesSub">גישה ישירה למשרדים וליחידות הממשלה.</p>
+        </div>
+        <ul class="ministries" id="ministryList"></ul>
+      </div>
+    </section>
+
+    <section id="updates" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="updatesTitle">עדכונים והודעות</h2>
+          <p data-i18n="updatesSub">הודעות רשמיות לציבור.</p>
+        </div>
+        <div class="updates" id="updateList"></div>
+      </div>
+    </section>
+
+    <section id="emergency" class="section emergency">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="emergencyTitle">מספרי חירום</h2>
+          <p data-i18n="emergencySub">במצב חירום — חייגו מיד.</p>
+        </div>
+        <ul class="hotlines" id="hotlineList"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="wrap contact">
+        <div>
+          <h2 data-i18n="contactTitle">צור קשר</h2>
+          <p data-i18n="contactText">מוקד המידע הממשלתי זמין לכל שאלה לגבי שירותי המדינה. ניתן לפנות גם באמצעות האתר של המשרד הרלוונטי.</p>
+        </div>
+        <div class="contact-card">
+          <h3 data-i18n="accessTitle">נגישות</h3>
+          <p data-i18n="accessText">אנו פועלים להנגיש את האתר לכלל הציבור, בהתאם לתקן הישראלי 5568 ולהנחיות WCAG 2.1 ברמה AA.</p>
+          <a href="#main" class="link" data-i18n="accessLink">להצהרת הנגישות</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="wrap footer-in">
+      <div class="brand small">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 83 69H17zM50 88 17 31h66z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>
+        <strong data-i18n="state">מדינת ישראל</strong>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#main" data-i18n="fPrivacy">מדיניות פרטיות</a></li>
+        <li><a href="#main" data-i18n="fTerms">תנאי שימוש</a></li>
+        <li><a href="#main" data-i18n="fAccess">הצהרת נגישות</a></li>
+        <li><a href="#contact" data-i18n="navContact">צור קשר</a></li>
+      </ul>
+      <p class="copy">© <span id="year"></span> <span data-i18n="rights">מדינת ישראל. כל הזכויות שמורות.</span></p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
